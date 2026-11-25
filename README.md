@@ -1,3 +1,39 @@
+# CoupleReels | 두 사람이 취향을 공유하는 Android 앱
+
+상대가 좋아할 릴스를 발견해도 개인 보관함의 모든 원본을 보여주고 싶지는 않습니다. CoupleReels는 먼저 저장하고, 원본을 상대에게 보여줄지 정하는 방식으로 이 문제를 다룹니다. 지원자는 서비스 아이디어, 추천 방식, UI/UX와 브랜드 콘셉트를 정하고 AI 코딩 도구를 활용해 Android 프로토타입과 APK를 제작했습니다. [P0-8 구현 브랜치](https://github.com/jimnnieo-svg/couplereels-android/tree/feature/p0-8-library-20261119)
+
+## 실제 앱 화면
+
+보관함에서 저장 항목을 관리하고 공유 화면에서 범위를 선택합니다. 소개 웹의 앱 화면 폴더에서 해당 캡처를 볼 수 있습니다. [보관함 화면](https://github.com/jimnnieo-svg/couplereels-android/blob/df2da0d32784c87da61e61dbb93e827a7431598b/public/screens/library.webp) · [공유 화면](https://github.com/jimnnieo-svg/couplereels-android/blob/df2da0d32784c87da61e61dbb93e827a7431598b/public/screens/share.webp)
+
+## 구현과 검증을 버전별로 보기
+
+| 버전 | 구현과 설계 판단 | 확인 근거와 한계 |
+|---|---|---|
+| P0-3 교차 추천 MVP | 취향 태그에 따라 피드 순서를 정하고 공유 링크의 정규화·중복 처리·비공개 원본 제외를 검증했습니다. Kotlin·Compose 화면, 테스트용 저장소, Firebase 연동 코드가 있습니다. | 저장된 JUnit XML 8개의 합계는 44건, 실패·오류·스킵 각 0건입니다. QA 문서에 Debug APK 빌드와 서명 확인이 기록돼 있습니다. 실제 두 휴대폰의 서버 동기화와 Instagram 영상 재생은 별도 검증 대상입니다. [테스트 원본](https://github.com/jimnnieo-svg/couplereels-android/tree/82ee4e8f24f7696f681bce355e8aff35a274b24f/reports/p0-3) · [QA 표](https://github.com/jimnnieo-svg/couplereels-android/blob/82ee4e8f24f7696f681bce355e8aff35a274b24f/docs/P0-3-QA.md) |
+| P0-8 로컬 보관함 | 두 로컬 프로필을 분리하고 직접 공유한 원본만 상대 화면에 전달합니다. 캡션 키워드로 규칙 분류하며 링크만 있으면 미분류로 둡니다. 유사 콘텐츠 공급자는 아직 연결되지 않았습니다. | 로컬 저장·분류·공개 범위의 단위 테스트와 UI 테스트 코드가 있습니다. P0-8 자체의 통과 건수는 이 문서에서 집계하지 않았습니다. [LocalLibraryTest](https://github.com/jimnnieo-svg/couplereels-android/blob/4e465863ff08556467dc090af72d28d9980a1d4f/mvp/src/test/java/com/couplereels/app/LocalLibraryTest.kt) · [UI 테스트](https://github.com/jimnnieo-svg/couplereels-android/blob/4e465863ff08556467dc090af72d28d9980a1d4f/mvp/src/androidTest/java/com/couplereels/app/P08LibraryUiTest.kt) |
+
+## AI 활용 개발과 문제 해결
+
+지원자는 원본 공유와 취향 공유를 다른 사용자 선택으로 설계했습니다. AI 코딩 도구를 활용해 구현을 반복하면서, 원본 비공개 상태에서 상대 UI에 URL·캡션·썸네일이 전달되는지를 확인할 수 있도록 테스트 범위를 정리했습니다.
+
+또 하나의 문제는 분류가 끝나기 전에 앱이 종료되는 경우였습니다. P0-8은 저장을 먼저 완료한 뒤 분류 작업을 별도로 수행합니다. 대기 중인 항목은 다음 기동 시 재시도하고, 사용자가 직접 수정하거나 삭제한 결과를 우선합니다. [P0-8 구현 기록](https://github.com/jimnnieo-svg/couplereels-android/blob/4e465863ff08556467dc090af72d28d9980a1d4f/docs/P0-8-IMPLEMENTATION.txt) · [보관함 코드](https://github.com/jimnnieo-svg/couplereels-android/blob/4e465863ff08556467dc090af72d28d9980a1d4f/mvp/src/main/java/com/couplereels/app/LocalLibrary.kt)
+
+## 설치와 실행
+
+P0-8 브랜치의 루트에서 JDK 17 이상, Android SDK Platform 35와 Build Tools 35.0.0을 준비합니다. Android Studio에서 SDK 경로를 지정하고 MVP 모듈의 단위 테스트·Debug APK 빌드를 실행합니다. 앱을 확인할 때는 별도의 테스트용 에뮬레이터를 사용합니다.
+
+```sh
+./gradlew :mvp:testDebugUnitTest :mvp:assembleDebug
+```
+
+다음 개선은 실제 공유 시트에서 저장까지 이어지는 경로와 두 기기 간 전달을 각각 검증하고, 사용한 빌드와 기기를 결과에 함께 기록하는 것입니다. [브랜치 실행 안내](https://github.com/jimnnieo-svg/couplereels-android/blob/4e465863ff08556467dc090af72d28d9980a1d4f/README.md)
+
+---
+
+<details>
+<summary>기존 프로젝트 문서와 실행 안내</summary>
+
 # CoupleReels Android MVP
 
 최신 개발: P0-3 / 2026-11-09. Kotlin + Compose + Firebase.
@@ -89,3 +125,5 @@ Email/Password Authentication 활성화 및 Firestore 생성이 필요합니다.
 
 아직 구현하지 않은 것: Firebase 인증/연결/규칙, 커플 연결·해제, 취향 저장, 파트너 실시간 피드,
 추천 알고리즘, 저장·관심 표시, 두 사용자 동기화, 다른 커플 접근 차단 테스트.
+
+</details>
