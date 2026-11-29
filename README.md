@@ -2,9 +2,7 @@
 
 상대가 좋아할 릴스를 발견해도 개인 보관함의 모든 원본을 보여주고 싶지는 않습니다. CoupleReels는 먼저 저장하고, 원본을 상대에게 보여줄지 정하는 방식으로 이 문제를 다룹니다. 지원자는 서비스 아이디어, 추천 방식, UI/UX와 브랜드 콘셉트를 정하고 AI 코딩 도구를 활용해 Android 프로토타입과 APK를 제작했습니다. 이 저장소의 기본 브랜치는 P0-8 구현(`feature/p0-8-library-20261119`)입니다.
 
-## 소개 사이트
-
-서비스 소개와 앱 화면을 볼 수 있는 데모 사이트입니다. [CoupleReels 소개 사이트 열기](https://couplereels-jimin.exactparakeet1.chatgpt.site/)
+**CoupleReels 소개 사이트** · [브라우저에서 바로 열기](https://couplereels-jimin.exactparakeet1.chatgpt.site/)
 
 ## 실제 앱 화면
 
